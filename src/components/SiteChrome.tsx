@@ -27,7 +27,6 @@ export const NAV: { href: string; ar: string; en: string }[] = [
 ];
 
 const LOGO = "/site/cropped-ICON-270x270.png";
-const FULL_LOGO = "/logo-horizontal.png"; // complete horizontal brand lockup for the header
 
 // SiteHeader / SiteFooter render the SAME chrome as the main page, by reusing the
 // homepage's global nav/footer CSS classes (defined in globals.css). Placed on
@@ -75,7 +74,7 @@ export function SiteHeader({ lang = "ar", onToggleLang, rightSlot }: { lang?: La
       >
         <a href="/" className="nav-logo nav-logo-brand">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={FULL_LOGO} alt="Al-Showla Al-Raeda" className="nav-logo-full"
+          <img src={lang === "ar" ? "/logo-ar.png" : "/logo-en.png"} alt="Al-Showla Al-Raeda" className="nav-logo-full"
             onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }} />
         </a>
         <div className="nav-links">
