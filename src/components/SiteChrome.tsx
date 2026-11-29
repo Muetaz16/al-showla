@@ -20,7 +20,7 @@ export const NAV: { href: string; ar: string; en: string }[] = [
   { href: "/delivery", ar: "التوصيل", en: "Delivery" },
   { href: "/training", ar: "التدريب", en: "Training" },
   { href: "/blog", ar: "المدونة", en: "Blog" },
-  { href: "/midmak", ar: "ميدماك", en: "Midmak" },
+  { href: "/midmak", ar: "بودكاست مدماك", en: "Midmak Podcast" },
   { href: "/careers", ar: "الوظائف", en: "Careers" },
   { href: "/faq", ar: "الأسئلة الشائعة", en: "FAQ" },
   { href: "/#contact", ar: "تواصل معنا", en: "Contact" },
@@ -53,7 +53,7 @@ export function SiteHeader({ lang = "ar", onToggleLang, rightSlot }: { lang?: La
     ["/delivery", L("مناطق التوصيل", "Delivery", "Teslimat")],
     ["/training", L("ورش التدريب", "Training", "Eğitim")],
     ["/blog", L("المدونة", "Blog", "Blog")],
-    ["/midmak", L("ميدماك", "Midmak", "Midmak")],
+    ["/midmak", L("بودكاست مدماك", "Midmak Podcast", "Midmak Podcast")],
     ["/careers", L("الوظائف", "Careers", "Kariyer")],
     ["/faq", L("الأسئلة الشائعة", "FAQ", "SSS")],
     ["/#clients", L("من نخدم", "Who We Serve", "Kime Hizmet Veriyoruz")],
@@ -89,7 +89,7 @@ export function SiteHeader({ lang = "ar", onToggleLang, rightSlot }: { lang?: La
               <a href="/applicators">{L("المطبّقون المعتمدون", "Applicators", "Onaylı Uygulayıcılar")}</a>
               <a href="/training">{L("ورش التدريب", "Training", "Eğitim")}</a>
               <a href="/blog">{L("المدونة", "Blog", "Blog")}</a>
-              <a href="/midmak">{L("ميدماك", "Midmak", "Midmak")}</a>
+              <a href="/midmak">{L("بودكاست مدماك", "Midmak Podcast", "Midmak Podcast")}</a>
               <a href="/careers">{L("الوظائف", "Careers", "Kariyer")}</a>
               <a href="/#clients" className="nav-drop-sec">{L("من نخدم", "Who We Serve", "Kime Hizmet Veriyoruz")}</a>
               <a href="/#partners" className="nav-drop-sec">{L("عملاؤنا", "Our Clients", "Müşterilerimiz")}</a>

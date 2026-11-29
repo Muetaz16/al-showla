@@ -13,7 +13,7 @@ type Lang = "ar" | "en" | "tr";
 
 const T = {
   ar: {
-    name: "مدماك",
+    name: "بودكاست مدماك",
     kicker: "بودكاست هندسي تفاعلي",
     slogan: "نبني المعرفة من واقع التجربة",
     heroDesc: "حوارٌ هندسي يجمع المهندسين وأصحاب الخبرة لمناقشة البناء وتحدياته وحلوله — بلغة واضحة تحترم دقة المعلومة.",
@@ -44,7 +44,7 @@ const T = {
     followD: "انضموا إلى الحوار وأرسلوا أسئلتكم — فلأسئلتكم مكانٌ في النقاش.",
   },
   en: {
-    name: "Midmak",
+    name: "Midmak Podcast",
     kicker: "An interactive engineering podcast",
     slogan: "Building knowledge through real-world experience",
     heroDesc: "Engineering conversations that bring engineers and practitioners together to discuss construction, its challenges and solutions — in clear language that preserves technical accuracy.",
@@ -75,7 +75,7 @@ const T = {
     followD: "Join the conversation and send us your questions — your questions have a place in the discussion.",
   },
   tr: {
-    name: "Midmak",
+    name: "Midmak Podcast",
     kicker: "İnteraktif mühendislik podcast'i",
     slogan: "Bilgiyi gerçek deneyimden inşa ediyoruz",
     heroDesc: "Mühendisleri ve uygulayıcıları bir araya getirerek inşaatı, zorluklarını ve çözümlerini tartışan; teknik doğruluğu koruyan açık bir dille mühendislik sohbetleri.",
