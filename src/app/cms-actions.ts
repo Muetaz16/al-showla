@@ -829,6 +829,51 @@ export async function deleteSiteVideo(id: string): Promise<boolean> {
   try { await prisma.siteVideo.delete({ where: { id } }); return true; } catch { return false; }
 }
 
+// ── Midmak podcast episodes ──────────────────────────────────────
+
+export async function getMidmakEpisodes(): Promise<any[]> {
+  try {
+    const list = await prisma.midmakEpisode.findMany({ where: { published: true }, orderBy: [{ number: "asc" }, { date: "desc" }] });
+    return list.map((e: any) => ({ ...e, date: e.date?.toISOString?.() ?? null }));
+  } catch {
+    return [];
+  }
+}
+
+// Admin view: all episodes incl. unpublished
+export async function getAllMidmakEpisodes(): Promise<any[]> {
+  try {
+    const list = await prisma.midmakEpisode.findMany({ orderBy: [{ number: "asc" }, { date: "desc" }] });
+    return list.map((e: any) => ({ ...e, date: e.date?.toISOString?.() ?? null }));
+  } catch {
+    return [];
+  }
+}
+
+export async function saveMidmakEpisode(e: Record<string, unknown>): Promise<boolean> {
+  try {
+    const id = String(e.id || "ep-" + Date.now());
+    const payload = {
+      number: Number(e.number || 0),
+      titleAr: String(e.titleAr || ""),
+      titleEn: e.titleEn ? String(e.titleEn) : null,
+      descriptionAr: e.descriptionAr ? String(e.descriptionAr) : null,
+      descriptionEn: e.descriptionEn ? String(e.descriptionEn) : null,
+      link: e.link ? String(e.link) : null,
+      published: e.published === undefined ? true : Boolean(e.published),
+    };
+    if (!payload.titleAr) return false;
+    await prisma.midmakEpisode.upsert({ where: { id }, update: payload, create: { id, ...payload } });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+export async function deleteMidmakEpisode(id: string): Promise<boolean> {
+  try { await prisma.midmakEpisode.delete({ where: { id } }); return true; } catch { return false; }
+}
+
 // ── Case Studies (item 8) ────────────────────────────────────────
 
 export async function getCaseStudies(): Promise<any[]> {

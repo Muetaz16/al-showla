@@ -14,6 +14,7 @@ import {
   getTechnicalDocuments, saveTechnicalDocument, deleteTechnicalDocument,
   getCaseStudies, saveCaseStudy, deleteCaseStudy,
   getAllSiteVideos, saveSiteVideo, deleteSiteVideo,
+  getAllMidmakEpisodes, saveMidmakEpisode, deleteMidmakEpisode,
   getApplicators, saveApplicator, deleteApplicator,
   createInvoice, createPayment,
 } from "@/app/cms-actions";
@@ -66,7 +67,7 @@ export default function AdminDashboard() {
   const [adminUsers,    setAdminUsers]    = useState<{ username: string; role: string; name: string }[]>([]);
   const [newUser,       setNewUser]       = useState({ username: "", name: "", password: "", role: "sub" as "superadmin" | "admin" | "sub" });
   const [toast,         setToast]         = useState<string | null>(null);
-  const [contentSection, setContentSection] = useState<"submissions" | "faq" | "blog" | "banners" | "coupons" | "workshops" | "delivery" | "documents" | "cases" | "videos" | "applicators" | "billing">("submissions");
+  const [contentSection, setContentSection] = useState<"submissions" | "faq" | "blog" | "banners" | "coupons" | "workshops" | "delivery" | "documents" | "cases" | "videos" | "midmak" | "applicators" | "billing">("submissions");
   const [submissions, setSubmissions] = useState<Record<string, any[]>>({});
   const [faqItems, setFaqItems] = useState<any[]>([]);
   const [blogPosts, setBlogPosts] = useState<any[]>([]);
@@ -83,6 +84,8 @@ export default function AdminDashboard() {
   const [newCase, setNewCase] = useState({ title: "", owner: "", status: "منجز", description: "", imageUrls: "", productIds: "" });
   const [videos, setVideos] = useState<any[]>([]);
   const [newVideo, setNewVideo] = useState({ titleAr: "", titleEn: "", youtubeUrl: "", order: "0" });
+  const [episodes, setEpisodes] = useState<any[]>([]);
+  const [newEp, setNewEp] = useState({ number: "", titleAr: "", titleEn: "", descriptionAr: "", link: "" });
   const [applicators, setApplicators] = useState<any[]>([]);
   const [newApp, setNewApp] = useState({ name: "", systemSpecialty: "", phone: "", city: "", certifications: "" });
   const contractorsList = getAllContractors();
@@ -122,6 +125,7 @@ export default function AdminDashboard() {
     getTechnicalDocuments().then(setDocuments);
     getCaseStudies().then(setCaseStudies);
     getAllSiteVideos().then(setVideos);
+    getAllMidmakEpisodes().then(setEpisodes);
     getApplicators().then(setApplicators);
   }, []);
 
@@ -1314,6 +1318,7 @@ export default function AdminDashboard() {
                   ["documents", "📄 مكتبة الوثائق"],
                   ["cases", "🏗️ معرض المشاريع"],
                   ["videos", "🎬 فيديوهات الخدمات"],
+                  ["midmak", "🎙️ بودكاست مدماك"],
                   ["applicators", "👷 المطبّقون المعتمدون"],
                   ["billing", "🧾 فواتير ومدفوعات المقاولين"],
                 ] as const).map(([k, lbl]) => (
@@ -1591,6 +1596,42 @@ export default function AdminDashboard() {
                       <div style={{ display:"flex", gap:8, flexShrink:0 }}>
                         <button className="action-btn" onClick={async () => { await saveSiteVideo({ ...v, active: !v.active }); reload(); }}>{v.active ? "إخفاء" : "إظهار"}</button>
                         <button className="action-btn danger" onClick={async () => { await deleteSiteVideo(v.id); reload(); showToast("🗑️ تم الحذف"); }}>حذف</button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              {contentSection === "midmak" && (
+                <div>
+                  <div style={{ ...S.card, marginBottom:20 }}>
+                    <h3 style={{ fontSize:14, fontWeight:800, color:"#fff", marginBottom:4 }}>إضافة حلقة بودكاست مدماك</h3>
+                    <p style={{ fontSize:12, color:"rgba(255,255,255,.5)", marginBottom:12 }}>تظهر الحلقات في صفحة «مدماك». بمجرد إضافة أول حلقة، تختفي عبارة «قريبًا» تلقائيًا من الصفحة.</p>
+                    <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:10 }}>
+                      <input style={S.inp} type="number" placeholder="رقم الحلقة (مثال: 1)" value={newEp.number} onChange={e => setNewEp(p => ({ ...p, number: e.target.value }))} />
+                      <input style={S.inp} placeholder="رابط الاستماع (يوتيوب/سبوتيفاي/آبل)" value={newEp.link} onChange={e => setNewEp(p => ({ ...p, link: e.target.value }))} />
+                      <input style={S.inp} placeholder="عنوان الحلقة (عربي)" value={newEp.titleAr} onChange={e => setNewEp(p => ({ ...p, titleAr: e.target.value }))} />
+                      <input style={S.inp} placeholder="Episode title (English) — اختياري" value={newEp.titleEn} onChange={e => setNewEp(p => ({ ...p, titleEn: e.target.value }))} />
+                      <textarea style={{ ...S.inp, gridColumn:"1/-1", minHeight:70, fontFamily:"inherit" }} placeholder="وصف الحلقة (عربي)" value={newEp.descriptionAr} onChange={e => setNewEp(p => ({ ...p, descriptionAr: e.target.value }))} />
+                    </div>
+                    <button className="action-btn primary" style={{ marginTop:12 }} onClick={async () => {
+                      if (!newEp.titleAr) { showToast("⚠️ عنوان الحلقة مطلوب"); return; }
+                      const ok = await saveMidmakEpisode({ number: Number(newEp.number || 0), titleAr: newEp.titleAr, titleEn: newEp.titleEn, descriptionAr: newEp.descriptionAr, link: newEp.link, published: true });
+                      if (!ok) { showToast("⚠️ تعذّر الحفظ"); return; }
+                      setNewEp({ number:"", titleAr:"", titleEn:"", descriptionAr:"", link:"" });
+                      reload(); showToast("✅ تمت إضافة الحلقة");
+                    }}>إضافة الحلقة</button>
+                  </div>
+                  {episodes.length === 0 && <div style={{ color:"rgba(255,255,255,.5)", fontSize:13 }}>لا توجد حلقات بعد.</div>}
+                  {episodes.map(ep => (
+                    <div key={ep.id} style={{ ...S.card, marginBottom:12, display:"flex", justifyContent:"space-between", alignItems:"center", gap:12 }}>
+                      <div style={{ minWidth:0 }}>
+                        <div style={{ fontWeight:800, color:"#fff" }}>{ep.number ? `الحلقة ${ep.number} — ` : ""}{ep.titleAr}{!ep.published && <span style={{ color:"#f59e0b", fontSize:11, marginInlineStart:8 }}>(مخفية)</span>}</div>
+                        {ep.link && <div style={{ fontSize:12, color:"rgba(255,255,255,.5)", marginTop:4, overflow:"hidden", textOverflow:"ellipsis", whiteSpace:"nowrap" }}>{ep.link}</div>}
+                      </div>
+                      <div style={{ display:"flex", gap:8, flexShrink:0 }}>
+                        <button className="action-btn" onClick={async () => { await saveMidmakEpisode({ ...ep, published: !ep.published }); reload(); }}>{ep.published ? "إخفاء" : "إظهار"}</button>
+                        <button className="action-btn danger" onClick={async () => { await deleteMidmakEpisode(ep.id); reload(); showToast("🗑️ تم الحذف"); }}>حذف</button>
                       </div>
                     </div>
                   ))}

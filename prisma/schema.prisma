@@ -361,6 +361,19 @@ model SiteVideo {
   date      DateTime @default(now())
 }
 
+// Midmak podcast episodes — managed from the admin dashboard
+model MidmakEpisode {
+  id          String   @id @default(cuid())
+  number      Int      @default(0)
+  titleAr     String
+  titleEn     String?
+  descriptionAr String?
+  descriptionEn String?
+  link        String?  // listen link (YouTube / Spotify / Apple / audio)
+  published   Boolean  @default(true)
+  date        DateTime @default(now())
+}
+
 model SiteVisitRequest {
   id              String   @id @default(cuid())
   name            String?
