@@ -22,6 +22,15 @@ const BROWN = "#775D3C";   // mid brown
 const DARK = "#45392E";    // dark brown (dark sections / text)
 const INK = "#3C3328";     // headings
 
+// Official Midmak podcast social links
+const SOCIALS = [
+  { name: "Instagram", url: "https://www.instagram.com/midmak.podcast" },
+  { name: "YouTube", url: "https://www.youtube.com/@midmak.podcast" },
+  { name: "TikTok", url: "https://vt.tiktok.com/ZSsXmaRdV/" },
+  { name: "Facebook", url: "https://www.facebook.com/share/1XG8LLAuAt/" },
+];
+const INSTAGRAM = SOCIALS[0].url;
+
 const T = {
   ar: {
     slogan: "نبني المعرفة من واقع التجربة",
@@ -138,9 +147,9 @@ export default function MidmakPage() {
                 <Headphones size={17} /> {t.listen}
               </a>
             )}
-            <a href="https://instagram.com/midmak" target="_blank" rel="noopener noreferrer"
+            <a href={INSTAGRAM} target="_blank" rel="noopener noreferrer"
               style={{ background: hasEpisodes ? "transparent" : BRONZE, color: hasEpisodes ? DARK : "#fff", border: `2px solid ${hasEpisodes ? SAND : BRONZE}`, fontWeight: 800, padding: "12px 24px", borderRadius: 10, textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 8 }}>
-              <AtSign size={17} /> {t.follow} @midmak
+              <AtSign size={17} /> {t.follow} @midmak.podcast
             </a>
           </div>
         </div>
@@ -227,9 +236,15 @@ export default function MidmakPage() {
           <Diamonds />
           <h2 style={{ fontSize: "clamp(20px, 3.4vw, 28px)", fontWeight: 900, margin: "0 0 10px", color: "#fff" }}>{t.followT}</h2>
           <p style={{ opacity: 0.85, margin: "0 auto 22px", maxWidth: 560, lineHeight: 1.85 }}>{t.followD}</p>
-          <a href="https://instagram.com/midmak" target="_blank" rel="noopener noreferrer" style={{ background: BRONZE, color: "#fff", fontWeight: 800, padding: "12px 24px", borderRadius: 10, textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 8, marginBottom: 18 }}>
-            <AtSign size={17} /> @midmak
-          </a>
+          <div style={{ display: "flex", gap: 10, justifyContent: "center", flexWrap: "wrap", marginBottom: 20 }}>
+            {SOCIALS.map((s) => (
+              <a key={s.name} href={s.url} target="_blank" rel="noopener noreferrer"
+                style={{ background: BRONZE, color: "#fff", fontWeight: 800, padding: "11px 22px", borderRadius: 10, textDecoration: "none", fontSize: 14 }}>
+                {s.name}
+              </a>
+            ))}
+          </div>
+          <div style={{ color: SAND, fontWeight: 700, marginBottom: 16 }}>@midmak.podcast</div>
           <div style={{ display: "flex", gap: 10, justifyContent: "center", flexWrap: "wrap" }}>
             {["#مدماك", "#نبني_المعرفة"].map((h) => (
               <span key={h} style={{ background: "rgba(255,255,255,.08)", border: `1px solid ${SAND}55`, borderRadius: 999, padding: "7px 16px", fontSize: 14, fontWeight: 700 }}>{h}</span>
