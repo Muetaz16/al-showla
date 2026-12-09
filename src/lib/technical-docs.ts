@@ -51,4 +51,13 @@ export const TECHNICAL_DOCS: TechnicalDoc[] = [
   { id: "rockal-xps-foam-tds", title: "Rockal XPS Foam — Extruded Polystyrene Boards", docType: "TDS", fileUrl: "/datasheets/rockal-xps-foam-tds.pdf", brandId: "Rockal", productId: null },
   { id: "rockal-rock-prime-wb-tds", title: "Rockal Rock Prime WB — Bitumen Emulsion Primer", docType: "TDS", fileUrl: "/datasheets/rockal-rock-prime-wb-tds.pdf", brandId: "Rockal", productId: null },
   { id: "rockal-rock-pro-tds", title: "Rockal Rock Pro — Bituminous Membrane", docType: "TDS", fileUrl: "/datasheets/rockal-rock-pro-tds.pdf", brandId: "Rockal", productId: null },
+  { id: "rockal-rock-one-tds", title: "Rockal Rock One — Bituminous Waterproofing Membrane", docType: "TDS", fileUrl: "/datasheets/rockal-rock-one-tds.pdf", brandId: "Rockal", productId: null },
+  { id: "fosroc-cebex-100-tds", title: "Fosroc Cebex 100 — Expanding Grout Admixture", docType: "TDS", fileUrl: "/datasheets/fosroc-cebex-100-tds.pdf", brandId: "Fosroc", productId: null },
+  { id: "fosroc-conbextra-ep150-tds", title: "Fosroc Conbextra EP150 — Free-Flow Epoxy Resin Grout", docType: "TDS", fileUrl: "/datasheets/fosroc-conbextra-ep150-tds.pdf", brandId: "Fosroc", productId: null },
+  { id: "fosroc-conbextra-mcg-tds", title: "Fosroc Conbextra MCG — Shrinkage-Compensated Cementitious Grout", docType: "TDS", fileUrl: "/datasheets/fosroc-conbextra-mcg-tds.pdf", brandId: "Fosroc", productId: null },
+  { id: "fosroc-nitobond-ep-tds", title: "Fosroc Nitobond EP — Epoxy Concrete Bonding Agent", docType: "TDS", fileUrl: "/datasheets/fosroc-nitobond-ep-tds.pdf", brandId: "Fosroc", productId: null },
+  { id: "fosroc-nitomortar-fce-tds", title: "Fosroc Nitomortar FCE — Epoxy Repair Mortar & Adhesive", docType: "TDS", fileUrl: "/datasheets/fosroc-nitomortar-fce-tds.pdf", brandId: "Fosroc", productId: null },
+  { id: "fosroc-nitoprime-zincrich-tds", title: "Fosroc Nitoprime Zincrich 1 — Zinc-Rich Primer", docType: "TDS", fileUrl: "/datasheets/fosroc-nitoprime-zincrich-tds.pdf", brandId: "Fosroc", productId: null },
+  { id: "fosroc-nitoproof-a30-tds", title: "Fosroc Nitoproof A30 — Rubberised Bitumen Waterproofing", docType: "TDS", fileUrl: "/datasheets/fosroc-nitoproof-a30-tds.pdf", brandId: "Fosroc", productId: null },
+  { id: "fosroc-cebex-cable-grout-tds", title: "Fosroc Cebex Cable Grout — Grout for Post-Tensioned Cables", docType: "TDS", fileUrl: "/datasheets/fosroc-cebex-cable-grout-tds.pdf", brandId: "Fosroc", productId: null },
 ];
