@@ -117,6 +117,15 @@ function ruleBasedReply(query: string, lang: "ar" | "en") {
     : `Here are products that may fit your request:\n${list}\n\n(The AI assistant isn't enabled yet — these are catalog matches. Enable the Gemini key for full advice.)`;
 }
 
+// Try the configured model first, then fall back to widely-available ones so the
+// advisor stays "activated" even if one model name isn't enabled for the key.
+const MODEL_CANDIDATES = Array.from(new Set([
+  MODEL,
+  "gemini-2.5-flash",
+  "gemini-2.0-flash",
+  "gemini-1.5-flash",
+]));
+
 async function callGemini(system: string, messages: ChatMsg[]) {
   const key = process.env.GEMINI_API_KEY;
   if (!key) return null;
@@ -124,23 +133,28 @@ async function callGemini(system: string, messages: ChatMsg[]) {
     role: m.role === "assistant" ? "model" : "user",
     parts: [{ text: m.content }],
   }));
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent?key=${key}`;
-  const res = await fetch(url, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      systemInstruction: { parts: [{ text: system }] },
-      contents,
-      generationConfig: { temperature: 0.3, maxOutputTokens: 800 },
-    }),
+  const body = JSON.stringify({
+    systemInstruction: { parts: [{ text: system }] },
+    contents,
+    generationConfig: { temperature: 0.3, maxOutputTokens: 800 },
   });
-  if (!res.ok) {
-    console.error("Gemini error", res.status, await res.text().catch(() => ""));
-    return null;
+  for (const model of MODEL_CANDIDATES) {
+    try {
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${key}`;
+      const res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body });
+      if (!res.ok) {
+        console.error("Gemini error", model, res.status, await res.text().catch(() => ""));
+        if (res.status === 404 || res.status === 400) continue; // bad/unavailable model → try next
+        return null; // auth/quota error → don't hammer other models
+      }
+      const data = await res.json();
+      const text = data?.candidates?.[0]?.content?.parts?.map((p: { text?: string }) => p.text || "").join("") || "";
+      if (text) return text;
+    } catch (e) {
+      console.error("Gemini request failed", model, e);
+    }
   }
-  const data = await res.json();
-  const text = data?.candidates?.[0]?.content?.parts?.map((p: { text?: string }) => p.text || "").join("") || "";
-  return text || null;
+  return null;
 }
 
 // Product codes referenced in a reply -> so the UI can render quick links.

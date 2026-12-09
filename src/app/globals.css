@@ -104,7 +104,9 @@ body {
 .nav-logo img { height: 64px; display: block; }
 /* Full brand lockup (icon + wordmark) shown in the header */
 .nav-logo-brand { gap: 0; }
-.nav-logo-full { height: 60px; width: auto; display: block; }
+.nav-logo-full { height: 58px; width: auto; display: block; }
+/* Shrink the wide horizontal logo on medium desktops so the bar stays on one line. */
+@media(max-width:1300px){ .nav-logo-full { height: 48px; } }
 @media(max-width:600px){ .nav-logo-full { height: 50px; } }
 @media(max-width:400px){ .nav-logo-full { height: 44px; } }
 .nav-logo-txt { font-weight: 800; font-size: 16px; letter-spacing: .03em; color: var(--blue-dark); line-height: 1.2; }
@@ -164,8 +166,9 @@ body {
 .nav-drop-menu a.nav-drop-sec, .nav-drop-menu a.nav-drop-ter { display: none; }
 @media(max-width:1440px) { .nav-links { gap: 11px; } [dir=rtl] .nav-links a { font-size: 12.5px; } .nav-cta { padding: 9px 16px; } }
 @media(max-width:1366px) { .nav-links .nav-sec { display: none; } .nav-drop-menu a.nav-drop-sec { display: block; } .nav-logo-sub { display: none; } }
-@media(max-width:1150px) { .nav-links .nav-ter { display: none; } .nav-drop-menu a.nav-drop-ter { display: block; } }
-@media(max-width:1023px) { .nav-links { display: none; } .hamburger { display: flex; } }
+@media(max-width:1280px) { .nav-links .nav-ter { display: none; } .nav-drop-menu a.nav-drop-ter { display: block; } }
+/* Switch to the hamburger earlier so the header never wraps/overflows on tablet-landscape widths. */
+@media(max-width:1150px) { .nav-links { display: none; } .hamburger { display: flex; } }
 @media(max-width:600px) { .nav-logo img, .nav-logo-img { height: 48px; } .nav-logo-txt { font-size: 14px; } #nav, header { gap: 10px; } }
 @media(max-width:400px) { .nav-logo img, .nav-logo-img { height: 40px; } .nav-logo-txt { font-size: 12px; } .mob-nav a { font-size: 1.1rem; padding: 8px; width: 90%; } }
 
