@@ -26,7 +26,7 @@ export const NAV: { href: string; ar: string; en: string }[] = [
   { href: "/#contact", ar: "تواصل معنا", en: "Contact" },
 ];
 
-const LOGO = "/site/cropped-ICON-270x270.png";
+const LOGO = "/logo-mark.png";
 
 // SiteHeader / SiteFooter render the SAME chrome as the main page, by reusing the
 // homepage's global nav/footer CSS classes (defined in globals.css). Placed on
@@ -72,10 +72,14 @@ export function SiteHeader({ lang = "ar", onToggleLang, rightSlot }: { lang?: La
           fontFamily: "'Cairo', sans-serif",
         }}
       >
-        <a href="/" className="nav-logo nav-logo-brand">
+        <a href="/" className="nav-logo">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={lang === "ar" ? "/logo-ar.png" : "/logo-en.png"} alt="Al-Showla Al-Raeda" className="nav-logo-full"
+          <img src="/logo-mark.png" alt="Al-Showla Al-Raeda" className="nav-logo-mark"
             onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }} />
+          <div className="nav-logo-wm">
+            <div className="nav-logo-txt">{L("الشعلة الرائدة", "ALSHOWLA ALRAEDA")}</div>
+            <div className="nav-logo-sub">{L("لحلول البناء المتكاملة", "Integrated Construction Solutions", "Entegre İnşaat Çözümleri")}</div>
+          </div>
         </a>
         <div className="nav-links">
           <a href="/">{L("الرئيسية", "Home", "Ana Sayfa")}</a>

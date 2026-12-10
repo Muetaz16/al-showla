@@ -101,16 +101,16 @@ body {
 }
 .dark #nav.solid { background: rgba(10,15,30,.97); }
 .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; flex-shrink: 0; }
-.nav-logo img { height: 64px; display: block; }
-/* Full brand lockup (icon + wordmark) shown in the header */
-.nav-logo-brand { gap: 0; }
-.nav-logo-full { height: 58px; width: auto; display: block; }
-/* Shrink the wide horizontal logo on medium desktops so the bar stays on one line. */
-@media(max-width:1300px){ .nav-logo-full { height: 48px; } }
-@media(max-width:600px){ .nav-logo-full { height: 50px; } }
-@media(max-width:400px){ .nav-logo-full { height: 44px; } }
-.nav-logo-txt { font-weight: 800; font-size: 16px; letter-spacing: .03em; color: var(--blue-dark); line-height: 1.2; }
-.nav-logo-sub { font-size: 10px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--blue-mid); }
+.nav-logo img { display: block; }
+/* Brand mark (flame icon) + wordmark lockup in the header */
+.nav-logo-mark { height: 46px; width: auto; display: block; }
+.nav-logo-wm { display: flex; flex-direction: column; justify-content: center; }
+@media(max-width:1300px){ .nav-logo-mark { height: 42px; } }
+@media(max-width:600px){ .nav-logo-mark { height: 38px; } }
+@media(max-width:400px){ .nav-logo-mark { height: 34px; } }
+.nav-logo-txt { font-weight: 800; font-size: 17px; letter-spacing: .02em; color: var(--blue-dark); line-height: 1.2; }
+.nav-logo-sub { font-size: 10px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--blue-mid); margin-top: 2px; }
+[dir=rtl] .nav-logo-txt { font-size: 18px; }
 [dir=rtl] .nav-logo-sub { letter-spacing: 0; text-transform: none; font-size: 11px; }
 .nav-links { display: flex; align-items: center; gap: 14px; flex-wrap: nowrap; }
 .nav-links a {
@@ -169,8 +169,8 @@ body {
 @media(max-width:1280px) { .nav-links .nav-ter { display: none; } .nav-drop-menu a.nav-drop-ter { display: block; } }
 /* Switch to the hamburger earlier so the header never wraps/overflows on tablet-landscape widths. */
 @media(max-width:1150px) { .nav-links { display: none; } .hamburger { display: flex; } }
-@media(max-width:600px) { .nav-logo img, .nav-logo-img { height: 48px; } .nav-logo-txt { font-size: 14px; } #nav, header { gap: 10px; } }
-@media(max-width:400px) { .nav-logo img, .nav-logo-img { height: 40px; } .nav-logo-txt { font-size: 12px; } .mob-nav a { font-size: 1.1rem; padding: 8px; width: 90%; } }
+@media(max-width:600px) { .nav-logo-txt { font-size: 15px; } #nav, header { gap: 10px; } }
+@media(max-width:400px) { .nav-logo-txt { font-size: 13px; } .mob-nav a { font-size: 1.1rem; padding: 8px; width: 90%; } }
 
 
 /* ── HERO ── */

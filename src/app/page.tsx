@@ -387,8 +387,7 @@ export default function Home() {
     }
   };
 
-  const LOGO = "/site/cropped-ICON-270x270.png";
-  const FULL_LOGO = lang === "ar" ? "/logo-ar.png" : "/logo-en.png"; // logo follows the language
+  const LOGO = "/logo-mark.png";
   const HERO_IMG = "/site/Copy-of-Our-Vision-scaled.jpg";
   const VISION_IMG = "/site/Copy-of-Our-Vision-scaled.jpg";
   const MISSION_IMG = "/categories/cat-adhesives.jpg";
@@ -702,10 +701,14 @@ export default function Home() {
 
       {/* ── NAV ── */}
       <nav id="nav" className={navSolid ? "solid" : ""}>
-        <a href="#home" className="nav-logo nav-logo-brand">
+        <a href="#home" className="nav-logo">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={FULL_LOGO} alt="Al-Showla Al-Raeda" className="nav-logo-full"
+          <img src="/logo-mark.png" alt="Al-Showla Al-Raeda" className="nav-logo-mark"
             onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }} />
+          <div className="nav-logo-wm">
+            <div className="nav-logo-txt">{lang === "ar" ? "الشعلة الرائدة" : "ALSHOWLA ALRAEDA"}</div>
+            <div className="nav-logo-sub">{lang === "ar" ? "لحلول البناء المتكاملة" : "Integrated Construction Solutions"}</div>
+          </div>
         </a>
         <div className="nav-links">
           <a href="#home">{t.home}</a>

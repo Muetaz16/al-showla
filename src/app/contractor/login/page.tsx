@@ -114,7 +114,7 @@ export default function ContractorLogin() {
         <div className="login-brand" style={{ background: "linear-gradient(135deg, #0051a2 0%, #001f4d 100%)", padding: 52, display: "flex", flexDirection: "column", justifyContent: "space-between", gap: 28 }}>
           <div>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/site/cropped-ICON-270x270.png" alt={t.brand} style={{ height: 76, width: "auto", marginBottom: 16, display: "block" }} />
+            <img src="/logo-mark.png" alt={t.brand} style={{ height: 76, width: "auto", marginBottom: 16, display: "block" }} />
             <h1 style={{ fontSize: 32, fontWeight: 900, color: "#fff", lineHeight: 1.3, marginBottom: 12 }}>{t.brand}</h1>
             <p style={{ fontSize: 15, color: "rgba(255,255,255,0.7)", lineHeight: 1.7, whiteSpace: "pre-line" }}>{t.tagline}</p>
           </div>
