@@ -728,9 +728,15 @@ const DELIVERY_ZONE_SEED = [
 // days/fees are placeholders until the client confirms — editable from the admin panel.
 const DELIVERY_ZONE_ADDED = [
   { id: "dz-drn", city: "درنة", estimatedDays: "يُحدَّد عند الطلب", fees: 0, conditions: "يرجى التواصل مع المبيعات لتأكيد مدة ورسوم التوصيل" },
-  { id: "dz-bay", city: "البيضاء", estimatedDays: "يُحدَّد عند الطلب", fees: 0, conditions: "يرجى التواصل مع المبيعات لتأكيد مدة ورسوم التوصيل" },
-  { id: "dz-ajd", city: "اجدابيا", estimatedDays: "يُحدَّد عند الطلب", fees: 0, conditions: "يرجى التواصل مع المبيعات لتأكيد مدة ورسوم التوصيل" },
+  { id: "dz-bay", city: "البيضاء", estimatedDays: "2 - 4 أيام", fees: 0, conditions: "" },
+  { id: "dz-ajd", city: "اجدابيا", estimatedDays: "2 - 4 أيام", fees: 0, conditions: "" },
 ];
+
+// Zones whose confirmed times should be refreshed on existing databases too (createMany skips duplicates).
+const DELIVERY_ZONE_UPDATES: Record<string, { estimatedDays: string; conditions: string }> = {
+  "dz-bay": { estimatedDays: "2 - 4 أيام", conditions: "" },
+  "dz-ajd": { estimatedDays: "2 - 4 أيام", conditions: "" },
+};
 
 export async function getDeliveryZones(): Promise<any[]> {
   try {
@@ -739,6 +745,10 @@ export async function getDeliveryZones(): Promise<any[]> {
       for (const z of DELIVERY_ZONE_SEED) await prisma.deliveryZone.create({ data: z as any });
     }
     await prisma.deliveryZone.createMany({ data: DELIVERY_ZONE_ADDED, skipDuplicates: true });
+    // Refresh confirmed delivery times on databases that already had the placeholder rows.
+    for (const [id, patch] of Object.entries(DELIVERY_ZONE_UPDATES)) {
+      await prisma.deliveryZone.updateMany({ where: { id, estimatedDays: "يُحدَّد عند الطلب" }, data: patch });
+    }
     return await prisma.deliveryZone.findMany({ orderBy: { city: 'asc' } });
   } catch {
     return [];
