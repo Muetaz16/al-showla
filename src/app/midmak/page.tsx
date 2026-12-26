@@ -31,6 +31,12 @@ const SOCIALS = [
 ];
 const INSTAGRAM = SOCIALS[0].url;
 
+// Published YouTube videos (from youtube.com/@MidmakPodcast) embedded on the page.
+const VIDEOS: { id: string; titleAr: string; titleEn: string; epAr: string; epEn: string }[] = [
+  { id: "WNop-_nnuEY", titleAr: "ليش المشاريع تفشل؟", titleEn: "Why do projects fail?", epAr: "الحلقة 1", epEn: "Episode 1" },
+  { id: "MrqaLF-jjsk", titleAr: "قريباً 🎙️", titleEn: "Coming soon 🎙️", epAr: "إعلان", epEn: "Teaser" },
+];
+
 const T = {
   ar: {
     slogan: "نبني المعرفة من واقع التجربة",
@@ -51,6 +57,7 @@ const T = {
     topicsT: "موضوعاتنا",
     topics: ["التصميم", "مواد البناء", "التنفيذ", "العزل والحماية", "الاستدامة", "المسار المهني"],
     epT: "الحلقات",
+    watchT: "شاهد الحلقات",
     followT: "تابعوا مدماك",
     followD: "انضموا إلى الحوار وأرسلوا أسئلتكم — فلأسئلتكم مكانٌ في النقاش.",
   },
@@ -73,6 +80,7 @@ const T = {
     topicsT: "Our topics",
     topics: ["Design", "Building materials", "Execution", "Waterproofing & protection", "Sustainability", "Career path"],
     epT: "Episodes",
+    watchT: "Watch the episodes",
     followT: "Follow Midmak",
     followD: "Join the conversation and send us your questions — your questions have a place in the discussion.",
   },
@@ -95,6 +103,7 @@ const T = {
     topicsT: "Konularımız",
     topics: ["Tasarım", "Yapı malzemeleri", "Uygulama", "Su yalıtımı & koruma", "Sürdürülebilirlik", "Kariyer yolu"],
     epT: "Bölümler",
+    watchT: "Bölümleri izleyin",
     followT: "Midmak'ı takip edin",
     followD: "Sohbete katılın ve sorularınızı gönderin — sorularınızın tartışmada bir yeri var.",
   },
@@ -121,6 +130,9 @@ export default function MidmakPage() {
   const t = T[lang as "ar" | "en"] ?? T.en;
   const [episodes, setEpisodes] = useState<Episode[]>([]);
   const hasEpisodes = episodes.length > 0;
+  const hasVideos = VIDEOS.length > 0;
+  const hasContent = hasVideos || hasEpisodes;
+  const listenAnchor = hasVideos ? "#watch" : "#episodes";
 
   useEffect(() => {
     getMidmakEpisodes().then((d) => setEpisodes((d as Episode[]) || [])).catch(() => { });
@@ -142,13 +154,13 @@ export default function MidmakPage() {
           <div style={{ color: BRONZE, fontWeight: 800, fontSize: "clamp(1.05rem, 2.6vw, 1.45rem)", margin: "0 0 14px" }}>{t.slogan}</div>
           <p style={{ fontSize: "clamp(14px, 2.2vw, 17px)", lineHeight: 1.95, color: BROWN, margin: "0 auto 26px", maxWidth: 640 }}>{t.heroDesc}</p>
           <div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
-            {hasEpisodes && (
-              <a href="#episodes" style={{ background: BRONZE, color: "#fff", fontWeight: 800, padding: "12px 24px", borderRadius: 10, textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 8 }}>
+            {hasContent && (
+              <a href={listenAnchor} style={{ background: BRONZE, color: "#fff", fontWeight: 800, padding: "12px 24px", borderRadius: 10, textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 8 }}>
                 <Headphones size={17} /> {t.listen}
               </a>
             )}
             <a href={INSTAGRAM} target="_blank" rel="noopener noreferrer"
-              style={{ background: hasEpisodes ? "transparent" : BRONZE, color: hasEpisodes ? DARK : "#fff", border: `2px solid ${hasEpisodes ? SAND : BRONZE}`, fontWeight: 800, padding: "12px 24px", borderRadius: 10, textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 8 }}>
+              style={{ background: hasContent ? "transparent" : BRONZE, color: hasContent ? DARK : "#fff", border: `2px solid ${hasContent ? SAND : BRONZE}`, fontWeight: 800, padding: "12px 24px", borderRadius: 10, textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 8 }}>
               <AtSign size={17} /> {t.follow} @midmak.podcast
             </a>
           </div>
@@ -156,6 +168,39 @@ export default function MidmakPage() {
       </section>
 
       <main style={{ flex: 1 }}>
+        {/* Watch — YouTube videos embedded from youtube.com/@MidmakPodcast */}
+        {hasVideos && (
+          <section id="watch" style={{ background: CREAM }}>
+            <div style={{ maxWidth: 1080, margin: "0 auto", padding: "56px 20px 20px" }}>
+              <SectionTitle>{t.watchT}</SectionTitle>
+              <div style={{ display: "grid", gridTemplateColumns: VIDEOS.length > 1 ? "repeat(auto-fit, minmax(320px, 1fr))" : "1fr", gap: 22 }}>
+                {VIDEOS.map((v) => {
+                  const title = isAr ? v.titleAr : v.titleEn;
+                  const ep = isAr ? v.epAr : v.epEn;
+                  return (
+                    <article key={v.id} style={{ background: "#fff", border: `1px solid ${SAND}55`, borderRadius: 16, overflow: "hidden", boxShadow: "0 2px 14px rgba(69,57,46,.07)", display: "flex", flexDirection: "column" }}>
+                      <div style={{ position: "relative", width: "100%", paddingBottom: "56.25%", background: "#000" }}>
+                        <iframe
+                          src={`https://www.youtube-nocookie.com/embed/${v.id}`}
+                          title={title}
+                          loading="lazy"
+                          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                          allowFullScreen
+                          style={{ position: "absolute", inset: 0, width: "100%", height: "100%", border: 0 }}
+                        />
+                      </div>
+                      <div style={{ padding: "16px 18px", display: "flex", flexDirection: "column", gap: 6 }}>
+                        <span style={{ fontSize: 12, fontWeight: 800, color: BRONZE }}>{ep}</span>
+                        <h3 style={{ fontSize: 17, fontWeight: 800, margin: 0, color: INK }}>{title}</h3>
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+            </div>
+          </section>
+        )}
+
         {/* Episodes — only shown once at least one is published from the admin dashboard */}
         {hasEpisodes && (
           <section id="episodes" style={{ background: CREAM }}>
