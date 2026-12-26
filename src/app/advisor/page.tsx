@@ -9,8 +9,8 @@ type Msg = { role: "user" | "assistant"; content: string; products?: { id: strin
 
 const T = {
   ar: {
-    title: "مستشار الشعلة الرائدة الذكي",
-    subtitle: "اسأل عن الأنظمة والمنتجات المناسبة لمشروعك — مبني على كتالوج الشعلة الرائدة.",
+    title: "وكيل الشعلة",
+    subtitle: "المساعد الذكي لشركة الشعلة الرائدة — اسأله عن المنتجات والكميات والتوصيل وخدمات الشركة.",
     disclaimer: "المعلومات إرشادية ومبنية على الكتالوج؛ للاعتماد النهائي يرجى التأكد مع فريق المبيعات أو أوراق البيانات الفنية (TDS).",
     placeholder: "اكتب سؤالك الفني هنا...",
     send: "إرسال",
@@ -23,11 +23,11 @@ const T = {
       "منتج لتشطيب الأرضيات",
       "مادة لاصقة للسيراميك الخارجي",
     ],
-    greeting: "مرحباً! أنا مستشار شركة الشعلة الرائدة. أساعدك في منتجات الشركة وخدماتها — صف لي مشروعك أو المشكلة وسأقترح المنتج والنظام المناسب.",
+    greeting: "مرحباً! أنا وكيل الشعلة، المساعد الذكي لشركة الشعلة الرائدة. أساعدك في منتجات الشركة وخدماتها — صف لي مشروعك أو المشكلة وسأقترح المنتج والنظام المناسب.",
   },
   en: {
-    title: "Al-Showla Al-Raeda AI Advisor",
-    subtitle: "Ask about the right systems and products for your project — grounded in the Al-Showla catalog.",
+    title: "Al-Showla Agent",
+    subtitle: "Al-Showla Al-Raeda's AI assistant — ask about products, quantities, delivery and our services.",
     disclaimer: "Guidance is catalog-based; for final selection confirm with the sales team or the technical datasheets (TDS).",
     placeholder: "Type your technical question here...",
     send: "Send",
@@ -40,11 +40,11 @@ const T = {
       "A product for floor finishing",
       "Adhesive for exterior ceramic",
     ],
-    greeting: "Hello! I'm the Al-Showla Al-Raeda advisor. I can help with our products and services — describe your project or problem and I'll suggest the right product and system.",
+    greeting: "Hello! I'm Al-Showla Agent, the company's AI assistant. I can help with our products and services — describe your project or problem and I'll suggest the right product and system.",
   },
   tr: {
-    title: "Al-Showla Al-Raeda Akıllı Danışman",
-    subtitle: "Projeniz için doğru sistem ve ürünleri sorun — Al-Showla kataloğuna dayalıdır.",
+    title: "Al-Showla Agent",
+    subtitle: "Al-Showla Al-Raeda'nın yapay zekâ asistanı — ürünler, miktarlar, teslimat ve hizmetlerimiz hakkında sorun.",
     disclaimer: "Bilgiler kataloğa dayalı yönlendirmedir; nihai seçim için satış ekibiyle veya teknik föylerle (TDS) teyit edin.",
     placeholder: "Teknik sorunuzu buraya yazın...",
     send: "Gönder",
@@ -57,9 +57,32 @@ const T = {
       "Zemin kaplaması için bir ürün",
       "Dış cephe seramiği için yapıştırıcı",
     ],
-    greeting: "Merhaba! Ben Al-Showla Al-Raeda danışmanıyım. Ürünlerimiz ve hizmetlerimiz konusunda yardımcı olabilirim — projenizi veya sorununuzu anlatın, size uygun ürünü ve sistemi önereyim.",
+    greeting: "Merhaba! Ben Al-Showla Agent, şirketin yapay zekâ asistanıyım. Ürünlerimiz ve hizmetlerimiz konusunda yardımcı olabilirim — projenizi veya sorununuzu anlatın, size uygun ürünü ve sistemi önereyim.",
   },
 };
+
+// Renders the little formatting the agent uses: **bold**, "- " bullets, product codes and site links.
+const TOKEN = /(\*\*[^*\n]+\*\*|\[[^\]\n]+\]\([^)\s]+\)|\[[a-z0-9]+(?:-[a-z0-9]+)+\]|https?:\/\/[^\s)،]*[^\s)،.]|(?<![\p{L}\p{N}/.])\/[a-z][a-z0-9/._-]*[a-z0-9])/giu;
+const LINK: React.CSSProperties = { color: "#0051a2", fontWeight: 700, textDecoration: "underline" };
+
+function Reply({ text }: { text: string }) {
+  const parts = text.replace(/^[ \t]*[*-][ \t]+/gm, "• ").split(TOKEN);
+  return (
+    <>
+      {parts.map((s, i) => {
+        if (i % 2 === 0) return s;
+        if (s.startsWith("**")) return <strong key={i}><Reply text={s.slice(2, -2)} /></strong>;
+        const md = s.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+        if (md) return /^(https?:\/\/|\/(?!\/))/.test(md[2]) ? <a key={i} href={md[2]} style={LINK}>{md[1]}</a> : md[1];
+        if (s.startsWith("[")) {
+          const id = s.slice(1, -1);
+          return <a key={i} href={`/products?q=${encodeURIComponent(id)}`} dir="ltr" style={{ ...LINK, fontSize: 12 }}>{id}</a>;
+        }
+        return <a key={i} href={s} dir="ltr" style={LINK}>{s}</a>;
+      })}
+    </>
+  );
+}
 
 export default function AdvisorPage() {
   const [lang, setLang] = useLang();
@@ -67,7 +90,7 @@ export default function AdvisorPage() {
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
-  const t = T[lang as "ar" | "en"] ?? T.en;
+  const t = T[lang] ?? T.en;
   const isAr = lang === "ar";
 
   useEffect(() => {
@@ -121,7 +144,7 @@ export default function AdvisorPage() {
                 color: m.role === "user" ? "#fff" : "#0f1c2e",
                 padding: "10px 14px", borderRadius: 14, fontSize: 14, lineHeight: 1.8, whiteSpace: "pre-wrap",
               }}>
-                {m.content}
+                {m.role === "user" ? m.content : <Reply text={m.content} />}
               </div>
               {m.products && m.products.length > 0 && (
                 <div style={{ marginTop: 8 }}>

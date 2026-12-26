@@ -11,7 +11,7 @@ import { useDark } from "@/lib/useDark";
 export const NAV: { href: string; ar: string; en: string }[] = [
   { href: "/", ar: "الرئيسية", en: "Home" },
   { href: "/products", ar: "المنتجات", en: "Products" },
-  { href: "/advisor", ar: "المستشار الذكي", en: "AI Advisor" },
+  { href: "/advisor", ar: "وكيل الشعلة", en: "Al-Showla Agent" },
   { href: "/certificates", ar: "شهادات الجودة", en: "Certificates" },
   { href: "/documents", ar: "مكتبة الوثائق", en: "Documents" },
   { href: "/calculator", ar: "الحاسبة", en: "Calculator" },
@@ -110,14 +110,14 @@ export function SiteHeader({ lang = "ar", onToggleLang, rightSlot }: { lang?: La
               <a href="/calculator">{L("حاسبة الكميات", "Calculator", "Miktar Hesaplayıcı")}</a>
               <a href="/delivery">{L("مناطق التوصيل", "Delivery Zones", "Teslimat Bölgeleri")}</a>
               <a href="/sample">{L("طلب عينة مجانية", "Request Free Sample", "Ücretsiz Numune")}</a>
-              <a href="/advisor" className="nav-drop-ter">🔧 {L("المستشار الذكي", "AI Advisor", "Akıllı Danışman")}</a>
+              <a href="/advisor" className="nav-drop-ter">🔧 {L("وكيل الشعلة", "Al-Showla Agent", "Al-Showla Agent")}</a>
             </div>
           </div>
           <a href="/#clients" className="nav-sec">{L("من نخدم", "Who We Serve", "Kime Hizmet Veriyoruz")}</a>
           <a href="/#partners" className="nav-sec">{L("عملاؤنا", "Our Clients", "Müşterilerimiz")}</a>
           <a href="/#contact">{L("اتصل بنا", "Contact", "İletişim")}</a>
           <a href="/faq" className="nav-sec">{L("الأسئلة الشائعة", "FAQ", "SSS")}</a>
-          <a href="/advisor" className="nav-ter" style={{ color: "var(--accent)", fontWeight: "bold" }}>🔧 {L("المستشار الذكي", "AI Advisor", "Akıllı Danışman")}</a>
+          <a href="/advisor" className="nav-ter" style={{ color: "var(--accent)", fontWeight: "bold" }}>🔧 {L("وكيل الشعلة", "Al-Showla Agent", "Al-Showla Agent")}</a>
           <a href="/contractor/login" style={{ color: "var(--blue)", fontWeight: "bold", border: "1.5px solid var(--blue)", borderRadius: 20, padding: "5px 14px" }}>🏗️ {L("بوابة المقاولين", "Contractor Portal", "Müteahhit Portalı")}</a>
           <div style={{ display: "flex", gap: 2, background: "var(--blue-light)", borderRadius: 7, padding: 2 }}>
             {LANGS.map(({ code, label }) => (
@@ -145,7 +145,7 @@ export function SiteHeader({ lang = "ar", onToggleLang, rightSlot }: { lang?: La
         {mobLinks.map(([href, label]) => (
           <a key={href} href={href} onClick={() => setMobOpen(false)}>{label}</a>
         ))}
-        <a href="/advisor" onClick={() => setMobOpen(false)} style={{ color: "var(--accent)" }}>🔧 {L("المستشار الذكي", "AI Advisor", "Akıllı Danışman")}</a>
+        <a href="/advisor" onClick={() => setMobOpen(false)} style={{ color: "var(--accent)" }}>🔧 {L("وكيل الشعلة", "Al-Showla Agent", "Al-Showla Agent")}</a>
         <div className="mob-nav-divider" />
         <a href="/contractor/login" onClick={() => setMobOpen(false)} style={{ color: "#fff" }}>🏗️ {L("بوابة المقاولين", "Contractor Portal", "Müteahhit Portalı")}</a>
         <a href="https://wa.me/218948020200" target="_blank" rel="noopener noreferrer" onClick={() => setMobOpen(false)} style={{ color: "var(--accent)" }}>{L("اطلب الآن عبر واتساب", "Order via WhatsApp", "WhatsApp ile Sipariş")}</a>
@@ -191,7 +191,7 @@ export function SiteFooter({ lang = "ar" }: { lang?: Lang }) {
         <div>
           <div className="ft-col-h">{L("خدماتنا", "Our Services", "Hizmetlerimiz")}</div>
           <ul className="ft-links">
-            {[["/products", L("كتالوج المنتجات", "Catalog", "Katalog")], ["/documents", L("مكتبة الوثائق", "Documents", "Belgeler")], ["/calculator", L("حاسبة الكميات", "Calculator", "Hesaplayıcı")], ["/advisor", L("المستشار الذكي", "AI Advisor", "Akıllı Danışman")]].map(([href, label]) => (
+            {[["/products", L("كتالوج المنتجات", "Catalog", "Katalog")], ["/documents", L("مكتبة الوثائق", "Documents", "Belgeler")], ["/calculator", L("حاسبة الكميات", "Calculator", "Hesaplayıcı")], ["/advisor", L("وكيل الشعلة", "Al-Showla Agent", "Al-Showla Agent")]].map(([href, label]) => (
               <li key={href}><a href={href}>{label}</a></li>
             ))}
           </ul>

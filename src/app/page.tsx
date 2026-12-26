@@ -740,7 +740,7 @@ export default function Home() {
               <a href="/calculator">{lang === "ar" ? "حاسبة الكميات" : "Calculator"}</a>
               <a href="/delivery">{lang === "ar" ? "مناطق التوصيل" : "Delivery Zones"}</a>
               <a href="/sample">{lang === "ar" ? "طلب عينة مجانية" : "Request Free Sample"}</a>
-              <a href="/advisor" className="nav-drop-ter">🔧 {lang === "ar" ? "المستشار الذكي" : "AI Advisor"}</a>
+              <a href="/advisor" className="nav-drop-ter">🔧 {lang === "ar" ? "وكيل الشعلة" : "Al-Showla Agent"}</a>
             </div>
           </div>
           <a href="#clients" className="nav-sec">{t.clients}</a>
@@ -748,7 +748,7 @@ export default function Home() {
           <a href="#contact">{t.contact}</a>
           <a href="/faq" className="nav-sec">{lang === "ar" ? "الأسئلة الشائعة" : "FAQ"}</a>
           <a href="/advisor" className="nav-ter" style={{ color: "var(--accent)", fontWeight: "bold" }}>
-            🔧 {lang === "ar" ? "المستشار الذكي" : "AI Advisor"}
+            🔧 {lang === "ar" ? "وكيل الشعلة" : "Al-Showla Agent"}
           </a>
           <a href="/contractor/login" style={{ color: "var(--blue)", fontWeight: "bold", border: "1.5px solid var(--blue)", borderRadius: 20, padding: "5px 14px" }}>
             🏗️ {lang === "ar" ? "بوابة المقاولين" : "Contractor Portal"}
@@ -762,7 +762,7 @@ export default function Home() {
 
       {/* ── MOBILE NAV ── */}
       <div className={`mob-nav${mobOpen ? " open" : ""}`}>
-        {[["#home", t.home], ["#about", t.whoWeAre], ["#ceo", t.ceoMsg], ["/departments", lang === "ar" ? "إدارات الشركة والتواصل" : "Departments & Contacts"], ["#services", t.services], ["/products", lang === "ar" ? "كتالوج المنتجات" : "Products Catalog"], ["/advisor", lang === "ar" ? "المستشار الذكي" : "AI Advisor"], ["/certificates", lang === "ar" ? "شهادات الجودة" : "Quality Certificates"], ["/documents", lang === "ar" ? "مكتبة الوثائق" : "Documents"], ["/calculator", lang === "ar" ? "حاسبة الكميات" : "Calculator"], ["/projects", lang === "ar" ? "المشاريع" : "Projects"], ["/applicators", lang === "ar" ? "المطبّقون" : "Applicators"], ["/delivery", lang === "ar" ? "مناطق التوصيل" : "Delivery"], ["/training", lang === "ar" ? "ورش التدريب" : "Training"], ["/sample", lang === "ar" ? "طلب عينة" : "Request Sample"], ["/faq", lang === "ar" ? "الأسئلة الشائعة" : "FAQ"], ["/blog", lang === "ar" ? "المدونة" : "Blog"], ["/midmak", lang === "ar" ? "بودكاست مدماك" : "Midmak Podcast"], ["/careers", lang === "ar" ? "الوظائف" : "Careers"], ["#clients", t.clients], ["#partners", t.partners], ["#contact", t.contact]].map(([href, label]) => (
+        {[["#home", t.home], ["#about", t.whoWeAre], ["#ceo", t.ceoMsg], ["/departments", lang === "ar" ? "إدارات الشركة والتواصل" : "Departments & Contacts"], ["#services", t.services], ["/products", lang === "ar" ? "كتالوج المنتجات" : "Products Catalog"], ["/advisor", lang === "ar" ? "وكيل الشعلة" : "Al-Showla Agent"], ["/certificates", lang === "ar" ? "شهادات الجودة" : "Quality Certificates"], ["/documents", lang === "ar" ? "مكتبة الوثائق" : "Documents"], ["/calculator", lang === "ar" ? "حاسبة الكميات" : "Calculator"], ["/projects", lang === "ar" ? "المشاريع" : "Projects"], ["/applicators", lang === "ar" ? "المطبّقون" : "Applicators"], ["/delivery", lang === "ar" ? "مناطق التوصيل" : "Delivery"], ["/training", lang === "ar" ? "ورش التدريب" : "Training"], ["/sample", lang === "ar" ? "طلب عينة" : "Request Sample"], ["/faq", lang === "ar" ? "الأسئلة الشائعة" : "FAQ"], ["/blog", lang === "ar" ? "المدونة" : "Blog"], ["/midmak", lang === "ar" ? "بودكاست مدماك" : "Midmak Podcast"], ["/careers", lang === "ar" ? "الوظائف" : "Careers"], ["#clients", t.clients], ["#partners", t.partners], ["#contact", t.contact]].map(([href, label]) => (
           <a key={href} href={href} onClick={() => setMobOpen(false)}>{label}</a>
         ))}
         <div className="mob-nav-divider" />
