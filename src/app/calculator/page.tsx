@@ -1,6 +1,6 @@
 "use client";
 
-import { CONSUMPTION_RATES, PACKAGE_SIZES } from "@/lib/consumption";
+import { CONSUMPTION_RATES, PACKAGE_SIZES, parsePackage } from "@/lib/consumption";
 import { useMemo, useState } from "react";
 import { useLang } from "@/lib/useLang";
 import { SiteHeader, SiteFooter } from "@/components/SiteChrome";
@@ -17,16 +17,6 @@ const CALC_CATEGORIES = [
 
 // Default waste % per calculator category (client: 0% for insulation / construction chemicals).
 const DEFAULT_WASTE: Record<string, number> = { chemicals: 0, gypsum: 10 };
-
-// Package size + unit parsed from names like "30كيلو", "12kg", "25لتر", "(400 ml)".
-function parsePackage(name: string): { size: number; liquid: boolean } | null {
-  const m = name.match(/(\d+(?:\.\d+)?)\s*(كيلو|كجم|kg|لتر|ltr|l\b|ml)/i);
-  if (!m) return null;
-  const n = parseFloat(m[1]);
-  const u = m[2].toLowerCase();
-  if (u === "ml") return { size: n / 1000, liquid: true };
-  return { size: n, liquid: u === "لتر" || u === "ltr" || u === "l" };
-}
 
 const T = {
   ar: { title: "حاسبة كميات مواد البناء", subtitle: "اختر القسم ثم الشركة ثم المنتج، وأدخل المساحة لمعرفة الكمية وعدد العبوات",

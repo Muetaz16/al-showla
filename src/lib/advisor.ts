@@ -5,7 +5,7 @@ import { getProducts } from "@/app/actions";
 import { getApplicators, getCaseStudies, getDeliveryZones, getFaqItems, getTechnicalDocuments, getWorkshops } from "@/app/cms-actions";
 import { DATASHEET_FACTS } from "@/lib/advisor-knowledge";
 import { DEPARTMENTS, PARTNERS, PROJECTS } from "@/lib/company-data";
-import { CONSUMPTION_RATES, PACKAGE_SIZES } from "@/lib/consumption";
+import { CONSUMPTION_RATES, PACKAGE_SIZES, parsePackage } from "@/lib/consumption";
 import { CATEGORIES, displayBrand, type Product } from "@/lib/products";
 
 export type AdvisorLang = "ar" | "en" | "tr";
@@ -160,8 +160,10 @@ function details(p: Product) {
     const unit = `${r.liquid ? "L" : "kg"}/m²${r.perMm ? " per 1 mm thickness" : ""}`;
     out.push(`Consumption (verified, use this over any other figure): ${r.rate} ${unit}${r.min ? `, range ${r.min}-${r.max}` : ""}${r.noteEn ? `. ${r.noteEn}` : ""}`);
   }
-  const pack = PACKAGE_SIZES[p.id];
-  if (pack) out.push(`Pack size: ${pack.size} ${pack.liquid ? "L" : "kg"}`);
+  // Only for materials: in tool names "10 kg" is the weight of the tool.
+  const pack = p.categoryId === "waterproof" || p.categoryId === "gypsum"
+    ? parsePackage(p.nameEn) || parsePackage(p.nameAr) || PACKAGE_SIZES[p.id] : undefined;
+  if (pack) out.push(`Pack size we supply (use this over the datasheet): ${pack.size} ${pack.liquid ? "L" : "kg"}`);
   const sheet = DATASHEET_FACTS[p.id];
   if (sheet) out.push(`Datasheet extract: ${sheet.text}`);
   const url = p.datasheetUrl || sheet?.file;
@@ -202,6 +204,14 @@ ${section("Technical library (/documents)", d.docs.map((x) => `- ${x.title} (${x
 }
 /* eslint-enable @typescript-eslint/no-explicit-any */
 
+// The customer's own words decide the reply language; the site language only breaks ties.
+export function detectLang(text: string, site: AdvisorLang): AdvisorLang {
+  if (/[\u0600-\u06ff]/.test(text)) return "ar";
+  if (/[ğışİĞŞ]/.test(text) || /\b(ve|bir|bu|icin|için|ne|nedir|hangi|nasil|kac|kaç|var|merhaba|fiyat|urun|ürün)\b/i.test(text)) return "tr";
+  if (/\b(the|is|are|what|which|how|do|does|can|for|you|your|i|we|need|want|have|and|to|hello|hi|price)\b/i.test(text)) return "en";
+  return site;
+}
+
 const NAMES: Record<AdvisorLang, string> = { ar: "وكيل الشعلة", en: "Al-Showla Agent", tr: "Al-Showla Agent" };
 const LANG_NAME: Record<AdvisorLang, string> = { ar: "Arabic", en: "English", tr: "Turkish" };
 
@@ -216,17 +226,18 @@ export function buildPrompt(site: SiteData, messages: ChatMsg[], lang: AdvisorLa
   return `You are "${NAMES.en}" (Arabic: "${NAMES.ar}"), the official AI agent on the website of Al-Showla Al-Raeda, a building-materials importer and distributor in Benghazi, Libya. You know its products like an experienced technical sales engineer.
 
 # How to answer
-- Reply in the language of the user's latest message (Arabic, English or Turkish). If it is only a product code or unclear, use ${LANG_NAME[lang]}. For Libyan dialect, reply in clear simple Arabic.
+- Write the whole reply in ${LANG_NAME[lang]}, whatever language earlier messages or the information below use. For Libyan dialect, reply in clear simple Arabic.
 - Speak as the company ("we", "نحن"). Answer directly: no self-introduction unless the user greets you or asks who you are.
 - For a problem or a project, name the 1-3 most suitable products, why each fits, and the key application or coverage facts. Consider the whole system (primer, main product, joints) when it matters. If the choice depends on something unknown (indoor or outdoor, tile size, water pressure side, area), give your best recommendation first, then ask one short question.
 - When the user gives an area and the consumption rate is known, calculate the quantity and number of packs, show the calculation, and say it is an estimate.
-- After every product you mention, put its code in square brackets exactly as listed, e.g. [weber-008]. Never put anything else in square brackets.
+- Name every product, then add its code in square brackets exactly as listed, e.g. "weberdry 100 FX [weber-008]". Never write the code without the name, or a name inside brackets.
 - Mention site pages by path when useful, e.g. /calculator.
 - Be concise: usually under 150 words. Short paragraphs or "- " bullets; no headings or tables.
 
 # Accuracy
 - Use only the information below. Never invent products, codes, specifications, prices, stock or delivery promises.
 - The construction-chemicals list is complete. For other categories you see only the closest matches, so never say an item is unavailable: say you did not find it and suggest /products or sales.
+- State only uses that the product's name or datasheet extract supports. Prefer the best matches, which have extracts; do not guess what another product is for. A swelling waterstop is for construction joints in concrete, not movement (expansion) joints.
 - If a technical figure is not below, say so and point to the datasheet or sales (0948020200).
 - An item's English and Arabic names may disagree. If so, trust the English name and datasheet.
 - Delivery times: the "Delivery times" section overrides the FAQ.
@@ -245,7 +256,23 @@ ${others.length ? `\n# Other matches\n${others.map(line).join("\n")}` : ""}
 ${chemicals.map(line).join("\n")}
 
 # Site information
-${site.facts}`;
+${site.facts}
+
+Reminder: reply only in ${LANG_NAME[lang]}.`;
+}
+
+// Keeps bracketed codes that exist. A bracketed name is matched to its product;
+// anything else loses its brackets, and made-up codes are dropped.
+export function fixRefs(site: SiteData, reply: string) {
+  const ids = new Set(site.products.map((p) => p.id));
+  return reply.replace(/( ?)\[([^\]\n]{2,80})\](?!\()/g, (_, space: string, inner: string) => {
+    const text = inner.trim();
+    if (ids.has(text)) return `${space}[${text}]`;
+    if (/^[a-z]+(?:-[a-z]+)*-x?\d{3}$/i.test(text)) return "";
+    const want = normalize(clean(text));
+    const hits = site.products.filter((p) => normalize(clean(`${p.nameEn} ${p.nameAr}`)).includes(want));
+    return hits.length === 1 ? `${space}${text} [${hits[0].id}]` : `${space}${text}`;
+  });
 }
 
 // Shown when the AI service is unreachable, so the customer still gets something useful.

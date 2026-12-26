@@ -30,3 +30,13 @@ export const PACKAGE_SIZES: Record<string, { size: number; liquid?: boolean }> =
   "weber-010": { size: 25 },   // weberep 331 TX — Egypt TDS: 25 kg bag
   "weber-014": { size: 25 },   // webercol plus — Egypt pack: 25 kg
 };
+
+// Package size + unit parsed from names like "30كيلو", "12kg", "25لتر", "(400 ml)".
+export function parsePackage(name: string): { size: number; liquid: boolean } | null {
+  const m = name.match(/(\d+(?:\.\d+)?)\s*(كيلو|كجم|kg|لتر|ltr|l\b|ml)/i);
+  if (!m) return null;
+  const n = parseFloat(m[1]);
+  const u = m[2].toLowerCase();
+  if (u === "ml") return { size: n / 1000, liquid: true };
+  return { size: n, liquid: u === "لتر" || u === "ltr" || u === "l" };
+}
