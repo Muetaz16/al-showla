@@ -4534,7 +4534,8 @@ export const CATALOG_PRODUCTS: Product[] = [
     ],
     "specEn": [
       "Brand: Weber"
-    ]
+    ],
+    "datasheetUrl": "/datasheets/weberacry-paste-tds.pdf"
   },
   {
     "id": "weber-002",
@@ -4555,7 +4556,8 @@ export const CATALOG_PRODUCTS: Product[] = [
     ],
     "specEn": [
       "Brand: Weber"
-    ]
+    ],
+    "datasheetUrl": "/datasheets/al-almany-sealer-tds.pdf"
   },
   {
     "id": "weber-003",
@@ -6605,7 +6607,8 @@ export const CATALOG_PRODUCTS: Product[] = [
     "specEn": [
       "Code: Flex 5201-200",
       "Brand: Sika"
-    ]
+    ],
+    "datasheetUrl": "/datasheets/wabo-masterflex-5201-tds.pdf"
   },
   {
     "id": "sika-x002",
@@ -6628,7 +6631,8 @@ export const CATALOG_PRODUCTS: Product[] = [
     "specEn": [
       "Code: MasterFlex 5247-050",
       "Brand: Sika"
-    ]
+    ],
+    "datasheetUrl": "/datasheets/wabo-flex-5247-tds.pdf"
   },
   {
     "id": "sika-x003",
@@ -6651,7 +6655,8 @@ export const CATALOG_PRODUCTS: Product[] = [
     "specEn": [
       "Code: MasterFlex 5603-100",
       "Brand: Sika"
-    ]
+    ],
+    "datasheetUrl": "/datasheets/wabo-masterflex-5603-tds.pdf"
   },
   {
     "id": "sika-x004",
@@ -6674,7 +6679,8 @@ export const CATALOG_PRODUCTS: Product[] = [
     "specEn": [
       "Code: MasterFlex 5603-100-C",
       "Brand: Sika"
-    ]
+    ],
+    "datasheetUrl": "/datasheets/wabo-masterflex-5603-tds.pdf"
   },
   {
     "id": "sika-x005",
@@ -6697,7 +6703,8 @@ export const CATALOG_PRODUCTS: Product[] = [
     "specEn": [
       "Code: Flex 5201-200-C",
       "Brand: Sika"
-    ]
+    ],
+    "datasheetUrl": "/datasheets/wabo-masterflex-5201-tds.pdf"
   },
   {
     "id": "sika-x006",
@@ -6741,7 +6748,8 @@ export const CATALOG_PRODUCTS: Product[] = [
     "specEn": [
       "Code: Dry Putty 101",
       "Brand: Weber"
-    ]
+    ],
+    "datasheetUrl": "/datasheets/dry-putty-101-tds.pdf"
   },
   {
     "id": "weber-x002",
@@ -6764,7 +6772,8 @@ export const CATALOG_PRODUCTS: Product[] = [
     "specEn": [
       "Code: FI Epocoat 7040",
       "Brand: Weber"
-    ]
+    ],
+    "datasheetUrl": "/datasheets/weberfloor-epocoat-tds.pdf"
   },
   {
     "id": "weber-x003",
@@ -6785,7 +6794,8 @@ export const CATALOG_PRODUCTS: Product[] = [
     ],
     "specEn": [
       "Brand: Weber"
-    ]
+    ],
+    "datasheetUrl": "/datasheets/weberdry-epo-pw-tds.pdf"
   },
   {
     "id": "weber-x004",
@@ -6808,7 +6818,8 @@ export const CATALOG_PRODUCTS: Product[] = [
     "specEn": [
       "Code: Dry Putty 105",
       "Brand: Weber"
-    ]
+    ],
+    "datasheetUrl": "/datasheets/dry-putty-105-tds.pdf"
   },
   {
     "id": "weber-x005",
@@ -6831,7 +6842,8 @@ export const CATALOG_PRODUCTS: Product[] = [
     "specEn": [
       "Code: Dry Bond 565",
       "Brand: Weber"
-    ]
+    ],
+    "datasheetUrl": "/datasheets/dry-bond-565-tds.pdf"
   },
   {
     "id": "weber-x006",
@@ -6854,7 +6866,8 @@ export const CATALOG_PRODUCTS: Product[] = [
     "specEn": [
       "Code: Weberanc 405",
       "Brand: Weber"
-    ]
+    ],
+    "datasheetUrl": "/datasheets/weberanc-405-bfx-tds.pdf"
   },
   {
     "id": "weber-x007",
@@ -6875,7 +6888,8 @@ export const CATALOG_PRODUCTS: Product[] = [
     ],
     "specEn": [
       "Brand: Weber"
-    ]
+    ],
+    "datasheetUrl": "/datasheets/weber-silicone-fs-tds.pdf"
   },
   {
     "id": "weber-x008",
@@ -6896,7 +6910,8 @@ export const CATALOG_PRODUCTS: Product[] = [
     ],
     "specEn": [
       "Brand: Weber"
-    ]
+    ],
+    "datasheetUrl": "/datasheets/webercol-flex-tds.pdf"
   },
   {
     "id": "weber-x009",
@@ -6941,7 +6956,8 @@ export const CATALOG_PRODUCTS: Product[] = [
     ],
     "specEn": [
       "Brand: Rokal"
-    ]
+    ],
+    "datasheetUrl": "/datasheets/rockal-rock-prime-wb-tds.pdf"
   },
   {
     "id": "rokal-x002",
@@ -6962,7 +6978,8 @@ export const CATALOG_PRODUCTS: Product[] = [
     ],
     "specEn": [
       "Brand: Rokal"
-    ]
+    ],
+    "datasheetUrl": "/datasheets/rockal-xps-foam-tds.pdf"
   },
   {
     "id": "rokal-x003",
@@ -7006,7 +7023,8 @@ export const CATALOG_PRODUCTS: Product[] = [
     "specEn": [
       "Code: Nitoproof A30",
       "Brand: Fosroc"
-    ]
+    ],
+    "datasheetUrl": "/datasheets/fosroc-nitoproof-a30-tds.pdf"
   },
   {
     "id": "fosroc-x002",
@@ -7027,7 +7045,8 @@ export const CATALOG_PRODUCTS: Product[] = [
     ],
     "specEn": [
       "Brand: Fosroc"
-    ]
+    ],
+    "datasheetUrl": "/datasheets/fosroc-nitomortar-fce-tds.pdf"
   },
   {
     "id": "fosroc-x003",
@@ -7072,7 +7091,8 @@ export const CATALOG_PRODUCTS: Product[] = [
     "specEn": [
       "Code: Cebex 100",
       "Brand: Fosroc"
-    ]
+    ],
+    "datasheetUrl": "/datasheets/fosroc-cebex-100-tds.pdf"
   },
   {
     "id": "fosroc-x005",
@@ -7093,7 +7113,8 @@ export const CATALOG_PRODUCTS: Product[] = [
     ],
     "specEn": [
       "Brand: Fosroc"
-    ]
+    ],
+    "datasheetUrl": "/datasheets/fosroc-cebex-cable-grout-tds.pdf"
   },
   {
     "id": "fosroc-x006",
@@ -7114,7 +7135,8 @@ export const CATALOG_PRODUCTS: Product[] = [
     ],
     "specEn": [
       "Brand: Fosroc"
-    ]
+    ],
+    "datasheetUrl": "/datasheets/fosroc-conbextra-mcg-tds.pdf"
   },
   {
     "id": "fosroc-x007",
@@ -7137,7 +7159,8 @@ export const CATALOG_PRODUCTS: Product[] = [
     "specEn": [
       "Code: Conbextra EP150",
       "Brand: Fosroc"
-    ]
+    ],
+    "datasheetUrl": "/datasheets/fosroc-conbextra-ep150-tds.pdf"
   },
   {
     "id": "fosroc-x008",

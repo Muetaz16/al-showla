@@ -43,3 +43,7 @@ next-env.d.ts
 .vercel
 
 /src/generated/prisma
+
+# local working files (not for the public repo)
+/client-screenshots/
+/midmak-podcast.md

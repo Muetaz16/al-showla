@@ -3,8 +3,8 @@
 export type TechnicalDoc = { id: string; title: string; docType: string; fileUrl: string; brandId: string | null; productId: string | null };
 
 export const TECHNICAL_DOCS: TechnicalDoc[] = [
-  { id: "al-almany-sealer-tds", title: "AL ALMANY — Acrylic Copolymer Sealer", docType: "TDS", fileUrl: "/datasheets/al-almany-sealer-tds.pdf", brandId: "AL ALMANY", productId: null },
-  { id: "dry-putty-101-tds", title: "DRY PUTTY 101 — Cement-Based Putty", docType: "TDS", fileUrl: "/datasheets/dry-putty-101-tds.pdf", brandId: "AL ALMANY", productId: null },
+  { id: "al-almany-sealer-tds", title: "AL ALMANY — Acrylic Copolymer Sealer", docType: "TDS", fileUrl: "/datasheets/al-almany-sealer-tds.pdf", brandId: "Weber", productId: null },
+  { id: "dry-putty-101-tds", title: "DRY PUTTY 101 — Cement-Based Putty", docType: "TDS", fileUrl: "/datasheets/dry-putty-101-tds.pdf", brandId: "Weber", productId: null },
   { id: "gyproc-easi-fill-tds", title: "Gyproc Easi-Fill — Jointing Compound", docType: "TDS", fileUrl: "/datasheets/gyproc-easi-fill-tds.pdf", brandId: "Gyproc", productId: null },
   { id: "mastercast-140-tds", title: "MasterCast 140 — Latex Admixture", docType: "TDS", fileUrl: "/datasheets/mastercast-140-tds.pdf", brandId: "Master Builders", productId: null },
   { id: "sikaemaco-8100-ap-tds", title: "SikaEmaco 8100 AP — Repair Mortar", docType: "TDS", fileUrl: "/datasheets/sikaemaco-8100-ap-tds.pdf", brandId: "Sika", productId: null },
@@ -62,6 +62,6 @@ export const TECHNICAL_DOCS: TechnicalDoc[] = [
   { id: "fosroc-cebex-cable-grout-tds", title: "Fosroc Cebex Cable Grout — Grout for Post-Tensioned Cables", docType: "TDS", fileUrl: "/datasheets/fosroc-cebex-cable-grout-tds.pdf", brandId: "Fosroc", productId: null },
   { id: "sikaplan-wp-1100-15hl-tds", title: "Sikaplan WP 1100-15HL — PVC Waterproofing Membrane", docType: "TDS", fileUrl: "/datasheets/sikaplan-wp-1100-15hl-tds.pdf", brandId: "Sika", productId: null },
   { id: "weber-putty-tds", title: "weber putty — Ready-to-Use Paintable Skim Putty", docType: "TDS", fileUrl: "/datasheets/weber-putty-tds.pdf", brandId: "Weber", productId: null },
-  { id: "dry-putty-105-tds", title: "DRY PUTTY 105 — Polymer-Modified Crack Filler Mortar", docType: "TDS", fileUrl: "/datasheets/dry-putty-105-tds.pdf", brandId: "AL ALMANY", productId: null },
-  { id: "dry-bond-565-tds", title: "DRY BOND 565 — Multipurpose SBR Admixture", docType: "TDS", fileUrl: "/datasheets/dry-bond-565-tds.pdf", brandId: "AL ALMANY", productId: null },
+  { id: "dry-putty-105-tds", title: "DRY PUTTY 105 — Polymer-Modified Crack Filler Mortar", docType: "TDS", fileUrl: "/datasheets/dry-putty-105-tds.pdf", brandId: "Weber", productId: null },
+  { id: "dry-bond-565-tds", title: "DRY BOND 565 — Multipurpose SBR Admixture", docType: "TDS", fileUrl: "/datasheets/dry-bond-565-tds.pdf", brandId: "Weber", productId: null },
 ];

@@ -32,9 +32,9 @@ const SOCIALS = [
 const INSTAGRAM = SOCIALS[0].url;
 
 // Published YouTube videos (from youtube.com/@MidmakPodcast) embedded on the page.
-const VIDEOS: { id: string; titleAr: string; titleEn: string; epAr: string; epEn: string }[] = [
-  { id: "WNop-_nnuEY", titleAr: "ليش المشاريع تفشل؟", titleEn: "Why do projects fail?", epAr: "الحلقة 1", epEn: "Episode 1" },
-  { id: "MrqaLF-jjsk", titleAr: "قريباً 🎙️", titleEn: "Coming soon 🎙️", epAr: "إعلان", epEn: "Teaser" },
+const VIDEOS: { id: string; titleAr: string; titleEn: string; titleTr: string; epAr: string; epEn: string; epTr: string }[] = [
+  { id: "WNop-_nnuEY", titleAr: "ليش المشاريع تفشل؟", titleEn: "Why do projects fail?", titleTr: "Projeler neden başarısız olur?", epAr: "الحلقة 1", epEn: "Episode 1", epTr: "Bölüm 1" },
+  { id: "MrqaLF-jjsk", titleAr: "قريباً 🎙️", titleEn: "Coming soon 🎙️", titleTr: "Yakında 🎙️", epAr: "إعلان", epEn: "Teaser", epTr: "Tanıtım" },
 ];
 
 const T = {
@@ -192,8 +192,8 @@ export default function MidmakPage() {
               <SectionTitle>{t.watchT}</SectionTitle>
               <div style={{ display: "grid", gridTemplateColumns: VIDEOS.length > 1 ? "repeat(auto-fit, minmax(320px, 1fr))" : "1fr", gap: 22 }}>
                 {VIDEOS.map((v) => {
-                  const title = isAr ? v.titleAr : v.titleEn;
-                  const ep = isAr ? v.epAr : v.epEn;
+                  const title = isAr ? v.titleAr : lang === "tr" ? v.titleTr : v.titleEn;
+                  const ep = isAr ? v.epAr : lang === "tr" ? v.epTr : v.epEn;
                   return (
                     <article key={v.id} style={{ background: "#fff", border: `1px solid ${SAND}55`, borderRadius: 16, overflow: "hidden", boxShadow: "0 2px 14px rgba(69,57,46,.07)", display: "flex", flexDirection: "column" }}>
                       <div style={{ position: "relative", width: "100%", paddingBottom: "56.25%", background: "#000" }}>
@@ -233,7 +233,7 @@ export default function MidmakPage() {
                         <div style={{ width: 48, height: 48, borderRadius: 12, background: CREAM2, color: BRONZE, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
                           <Mic size={22} />
                         </div>
-                        {ep.number > 0 && <span style={{ fontSize: 12, fontWeight: 800, color: BRONZE }}>{isAr ? `الحلقة ${ep.number}` : `Episode ${ep.number}`}</span>}
+                        {ep.number > 0 && <span style={{ fontSize: 12, fontWeight: 800, color: BRONZE }}>{isAr ? `الحلقة ${ep.number}` : lang === "tr" ? `Bölüm ${ep.number}` : `Episode ${ep.number}`}</span>}
                       </div>
                       <h3 style={{ fontSize: 17, fontWeight: 800, margin: 0, color: INK }}>{title}</h3>
                       {desc && <p style={{ fontSize: 14, lineHeight: 1.8, color: BROWN, margin: 0 }}>{desc}</p>}
