@@ -25,7 +25,7 @@ const INK = "#3C3328";     // headings
 // Official Midmak podcast social links
 const SOCIALS = [
   { name: "Instagram", url: "https://www.instagram.com/midmak.podcast" },
-  { name: "YouTube", url: "https://www.youtube.com/@midmak.podcast" },
+  { name: "YouTube", url: "https://www.youtube.com/@MidmakPodcast" },
   { name: "TikTok", url: "https://vt.tiktok.com/ZSsXmaRdV/" },
   { name: "Facebook", url: "https://www.facebook.com/share/1XG8LLAuAt/" },
 ];
