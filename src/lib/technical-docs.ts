@@ -49,6 +49,7 @@ export const TECHNICAL_DOCS: TechnicalDoc[] = [
   { id: "webercol-flex-tds", title: "webercol flex — Flexible Waterproof Tile Adhesive", docType: "TDS", fileUrl: "/datasheets/webercol-flex-tds.pdf", brandId: "Weber", productId: null },
   { id: "webertec-sbr-tds", title: "webertec SBR — SBR Multipurpose Polymer", docType: "TDS", fileUrl: "/datasheets/webertec-sbr-tds.pdf", brandId: "Weber", productId: null },
   { id: "rockal-xps-foam-tds", title: "Rockal XPS Foam — Extruded Polystyrene Boards", docType: "TDS", fileUrl: "/datasheets/rockal-xps-foam-tds.pdf", brandId: "Rockal", productId: null },
+  { id: "rockal-xps-foam-boards-tds", title: "Rockal XPS Foam — Board Sizes, Handling & Storage", docType: "TDS", fileUrl: "/datasheets/rockal-xps-foam-boards-tds.pdf", brandId: "Rockal", productId: null },
   { id: "rockal-rock-prime-wb-tds", title: "Rockal Rock Prime WB — Bitumen Emulsion Primer", docType: "TDS", fileUrl: "/datasheets/rockal-rock-prime-wb-tds.pdf", brandId: "Rockal", productId: null },
   { id: "rockal-rock-pro-tds", title: "Rockal Rock Pro — Bituminous Membrane", docType: "TDS", fileUrl: "/datasheets/rockal-rock-pro-tds.pdf", brandId: "Rockal", productId: null },
   { id: "rockal-rock-one-tds", title: "Rockal Rock One — Bituminous Waterproofing Membrane", docType: "TDS", fileUrl: "/datasheets/rockal-rock-one-tds.pdf", brandId: "Rockal", productId: null },
